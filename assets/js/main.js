@@ -14,13 +14,13 @@
   const SITE_PRODUCTS = [
     {
       id: 'tee',
-      name: 'Black T-Shirt',
+      name: 'Black T-shirt',
       price: 50,
       oldPrice: 60,
       category: 'T-Shirts',
       image: 'assets/img/product-tee.jpg',
       rating: 5,
-      reviews: 32,
+      reviews: 2,
       badge: 'Sale',
       short: 'Heavyweight organic cotton, washed soft. A relaxed black tee that earns its place.',
       description: 'Cut from heavyweight organic cotton and garment-washed for an easy hand feel, this is the black tee that becomes the one you reach for. Relaxed through the body with a clean straight hem and a round graphic print at the chest.',
@@ -280,13 +280,16 @@
     }
   };
 
-  const addToCart = (id) => {
+  const addToCart = (id, quantity = 1) => {
     if (!catalog.has(id)) return;
-    cart[id] = (cart[id] || 0) + 1;
+    const amount = Math.max(1, Math.floor(Number(quantity) || 1));
+    cart[id] = (cart[id] || 0) + amount;
     saveCart();
     renderCart();
     bumpBadges();
-    toast(`${catalog.get(id).name} added to your bag.`);
+    toast(amount > 1
+      ? `${catalog.get(id).name} × ${amount} added to your bag.`
+      : `${catalog.get(id).name} added to your bag.`);
   };
 
   document.addEventListener('click', (event) => {

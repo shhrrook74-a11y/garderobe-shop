@@ -1,4 +1,4 @@
-/* Product detail — reads ?id= and fills the shared product template. */
+/* Product detail — three-column reference layout, live catalogue data. */
 (() => {
   'use strict';
 
@@ -16,147 +16,200 @@
       <span class="stars__fill" style="width:${(rating / 5) * 100}%" aria-hidden="true">★★★★★</span>
     </span>`;
 
-  const price = (item, className = '') => {
+  const priceLine = (item) => {
     const old = item.oldPrice ? ` <del>${api.money(item.oldPrice)}</del>` : '';
-    return `<span class="${className}">${api.money(item.price)}</span>${old}`;
+    return `<span>${api.money(item.price)}</span>${old}`;
   };
 
-  const setText = (id, text) => {
-    const el = $(id);
-    if (el) el.textContent = text;
-  };
+  const categoryUrl = `products.html?category=${encodeURIComponent(product.category)}`;
 
+  /* ---------- Page content ---------- */
   document.title = `${product.name} — Garderobe`;
   const metaDescription = document.querySelector('meta[name="description"]');
   if (metaDescription) {
     metaDescription.content = `${product.name} — ${product.short} Shop the full Garderobe edit.`;
   }
-  setText('pdp-title', product.name);
-  setText('pdp-crumb', product.name);
-  setText('pdp-short', product.short);
-  setText('pdp-description', product.description);
-  setText('pdp-rating-value', `${product.rating.toFixed(1)} / 5 · ${product.reviews} reviews`);
+
+  $('pdp-title').textContent = product.name;
+  $('pdp-crumb').textContent = product.name;
+
+  const categoryCrumb = $('pdp-category-crumb');
+  categoryCrumb.textContent = product.category;
+  categoryCrumb.href = categoryUrl;
 
   const categoryLink = $('pdp-category-link');
-  if (categoryLink) {
-    categoryLink.textContent = product.category;
-    categoryLink.href = `products.html?category=${encodeURIComponent(product.category)}`;
-  }
+  categoryLink.textContent = product.category;
+  categoryLink.href = categoryUrl;
 
-  const starsEl = $('pdp-stars');
-  if (starsEl) starsEl.innerHTML = stars(product.rating);
-
-  const priceEl = $('pdp-price');
-  if (priceEl) priceEl.innerHTML = price(product);
+  $('pdp-stars').innerHTML = stars(product.rating);
+  $('pdp-rating-count').textContent = `(${product.reviews} customer review${product.reviews === 1 ? '' : 's'})`;
+  $('pdp-price').innerHTML = priceLine(product);
 
   const badge = $('pdp-badge');
-  if (badge) {
-    if (product.oldPrice) {
-      badge.hidden = false;
-      badge.textContent = 'Sale';
-    } else {
-      badge.hidden = true;
-    }
-  }
+  badge.hidden = !product.oldPrice;
+  if (product.oldPrice) badge.textContent = 'Sale';
 
-  const img = $('pdp-image');
-  if (img) {
-    img.src = product.image;
-    img.alt = `${product.name} — ${product.category}`;
-  }
+  const image = $('pdp-image');
+  image.src = product.image;
+  image.alt = product.name;
 
-  const sizesWrap = $('pdp-sizes');
-  const sizeLabel = $('pdp-size-selected');
-  if (sizesWrap) {
-    sizesWrap.innerHTML = product.sizes.map((size, index) => `
-      <button class="size-chip${index === 0 ? ' is-active' : ''}" type="button" data-size="${size}" aria-pressed="${index === 0}">${size}</button>
-    `).join('');
-    if (sizeLabel) sizeLabel.textContent = product.sizes[0];
-    sizesWrap.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-size]');
-      if (!button) return;
-      sizesWrap.querySelectorAll('[data-size]').forEach((chip) => {
-        const active = chip === button;
-        chip.classList.toggle('is-active', active);
-        chip.setAttribute('aria-pressed', String(active));
-      });
-      if (sizeLabel) sizeLabel.textContent = button.dataset.size;
-    });
-  }
-
-  const addButton = $('pdp-add');
-  if (addButton) {
-    addButton.dataset.id = product.id;
-    addButton.dataset.name = product.name;
-    addButton.dataset.price = String(product.price);
-    addButton.dataset.image = product.image;
-    addButton.dataset.category = product.category;
-    addButton.textContent = 'Add to cart';
-  }
-
-  const detailsList = $('pdp-details-list');
-  if (detailsList) {
-    detailsList.innerHTML = product.details.map((detail) => `<li>${detail}</li>`).join('');
-  }
-
-  /* Gallery crops */
-  const views = [
-    { label: 'Studio view', position: '50% 50%' },
-    { label: 'Detail view', position: '50% 26%' },
-    { label: 'Texture view', position: '50% 74%' }
+  const paragraphs = [
+    product.description,
+    `Made in small runs from materials chosen for the way they wear — ${product.details[0] ? product.details[0].toLowerCase() : 'natural fibres'} and ${product.details[1] ? product.details[1].toLowerCase() : 'honest construction'}.`,
+    'Delivered in recycled packaging, with complimentary shipping over $80 and 30-day returns on unworn pieces.'
   ];
-  const thumbs = $('pdp-thumbs');
-  const caption = $('pdp-caption');
-  if (thumbs && img) {
-    thumbs.innerHTML = views.map((view, index) => `
-      <button class="pdp-thumb${index === 0 ? ' is-active' : ''}" type="button" data-position="${view.position}" aria-label="${view.label}" aria-pressed="${index === 0}">
-        <img src="${product.image}" alt="" style="object-position:${view.position}" loading="lazy">
-      </button>
-    `).join('');
 
-    if (caption) caption.textContent = `${product.name} — ${views[0].label}`;
+  $('pdp-description').innerHTML = paragraphs.map((text) => `<p>${text}</p>`).join('');
+  $('pdp-tab-description').innerHTML = `
+    <p>${product.description}</p>
+    <p>${paragraphs[1]}</p>
+    <ul>${product.details.map((detail) => `<li>${detail}</li>`).join('')}</ul>`;
 
-    thumbs.addEventListener('click', (event) => {
-      const button = event.target.closest('.pdp-thumb');
-      if (!button) return;
-      const view = views.find((item) => item.position === button.dataset.position) || views[0];
-      img.style.objectPosition = view.position;
-      if (caption) caption.textContent = `${product.name} — ${view.label}`;
-      thumbs.querySelectorAll('.pdp-thumb').forEach((thumb) => {
-        const active = thumb === button;
-        thumb.classList.toggle('is-active', active);
-        thumb.setAttribute('aria-pressed', String(active));
-      });
-    });
-  }
+  $('pdp-review-count').textContent = product.reviews;
+  $('pdp-reviews-heading').textContent = `${product.reviews} review${product.reviews === 1 ? '' : 's'} for ${product.name}`;
 
-  /* Related products */
-  const relatedGrid = $('related-grid');
-  if (relatedGrid) {
-    const others = api.products.filter((item) => item.id !== product.id);
-    const sameCategory = others.filter((item) => item.category === product.category);
-    const rest = others.filter((item) => item.category !== product.category);
-    const related = [...sameCategory, ...rest].slice(0, 3);
+  const reviews = [
+    {
+      name: 'Jane Blayck',
+      date: 'March 12, 2026',
+      rating: 5,
+      text: "The weight is perfect — heavy enough to feel considered, but it still falls softly. I've worn it twice a week since it arrived."
+    },
+    {
+      name: 'Noah Bennett',
+      date: 'February 28, 2026',
+      rating: 5,
+      text: 'A clean, boxy fit and the print is subtle in person. The collar has held up well after several washes.'
+    }
+  ];
 
-    relatedGrid.innerHTML = related.map((item) => `
-      <article class="product-card">
-        <div class="product-card__media">
-          ${item.oldPrice ? '<span class="badge">Sale</span>' : ''}
-          <a href="product.html?id=${item.id}" aria-label="View ${item.name}">
-            <img src="${item.image}" alt="${item.name}" width="1000" height="1200" loading="lazy">
-          </a>
-        </div>
-        <div class="product-card__body">
-          <h3 class="product-card__title"><a href="product.html?id=${item.id}">${item.name}</a></h3>
-          <p class="price">${price(item)}</p>
+  $('pdp-reviews').innerHTML = reviews.map((review) => `
+    <article class="review-item">
+      <div class="review-item__head">
+        <span>${review.name}</span>
+        <span class="review-item__meta">${review.date}</span>
+      </div>
+      ${stars(review.rating)}
+      <p>${review.text}</p>
+    </article>`).join('');
+
+  /* ---------- Quantity + add to cart ---------- */
+  const addButton = $('pdp-add');
+  addButton.dataset.id = product.id;
+  addButton.dataset.name = product.name;
+  addButton.dataset.price = String(product.price);
+  addButton.dataset.image = product.image;
+  addButton.dataset.category = product.category;
+
+  let quantity = 1;
+  const minQty = 1;
+  const maxQty = 10;
+  const qtyValue = $('qty-value');
+  const qtyMinus = $('qty-minus');
+  const qtyPlus = $('qty-plus');
+
+  const paintQty = () => {
+    qtyValue.textContent = quantity;
+    qtyMinus.disabled = quantity <= minQty;
+    qtyPlus.disabled = quantity >= maxQty;
+  };
+
+  qtyMinus.addEventListener('click', () => {
+    quantity = Math.max(minQty, quantity - 1);
+    paintQty();
+  });
+
+  qtyPlus.addEventListener('click', () => {
+    quantity = Math.min(maxQty, quantity + 1);
+    paintQty();
+  });
+
+  paintQty();
+
+  addButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    api.addToCart(product.id, quantity);
+  });
+
+  /* ---------- Top rated products ---------- */
+  const ratedList = $('pdp-top-rated');
+  const ratedIds = ['tee', 'watch', 'kicks', 'cap', 'sneakers'];
+
+  ratedList.innerHTML = ratedIds
+    .map((id) => api.getProduct(id))
+    .filter(Boolean)
+    .map((item) => `
+      <a class="rated-item" href="product.html?id=${item.id}">
+        <span class="rated-item__media">
+          <img src="${item.image}" alt="${item.name}" loading="lazy">
+        </span>
+        <span class="rated-item__body">
+          <span class="rated-item__name">${item.name}</span>
           ${stars(item.rating)}
-          <p class="product-card__cat">${item.category}</p>
-          <button class="btn btn--cart" type="button"
-            data-add data-id="${item.id}" data-name="${item.name}" data-price="${item.price}"
-            data-image="${item.image}" data-category="${item.category}">Add to cart</button>
-        </div>
-      </article>`).join('');
-  }
+          <span class="rated-item__price">${priceLine(item)}</span>
+        </span>
+      </a>`).join('');
 
-  if (typeof api.scanCatalog === 'function') api.scanCatalog();
+  /* ---------- Tabs ---------- */
+  const tabs = Array.from(document.querySelectorAll('.product-tab'));
+  const panels = {
+    description: $('panel-description'),
+    reviews: $('panel-reviews')
+  };
+
+  const activateTab = (name) => {
+    tabs.forEach((tab) => {
+      const active = tab.dataset.tab === name;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    Object.entries(panels).forEach(([key, panel]) => {
+      if (panel) panel.hidden = key !== name;
+    });
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateTab(tab.dataset.tab));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      const next = tabs[(index + direction + tabs.length) % tabs.length];
+      next.focus();
+      activateTab(next.dataset.tab);
+    });
+  });
+
+  /* ---------- Image lightbox ---------- */
+  const lightbox = $('pdp-lightbox');
+  const lightboxImage = $('pdp-lightbox-image');
+  const lightboxClose = $('pdp-lightbox-close');
+  const zoom = $('pdp-zoom');
+
+  const openLightbox = () => {
+    lightboxImage.src = product.image;
+    lightboxImage.alt = product.name;
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lightbox-open');
+    lightboxClose.focus();
+  };
+
+  const closeLightbox = () => {
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lightbox-open');
+    zoom.focus();
+  };
+
+  zoom.addEventListener('click', openLightbox);
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+  });
 })();

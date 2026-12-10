@@ -26,7 +26,7 @@ original demo was copied. The mood is matched with free-license Unsplash photogr
 | `contact.html` | Contact form, studio details and arrivals |
 
 Product detail is shared: `product.html?id=tee`, `?id=cap`, `?id=watch`, etc.
-Unknown IDs fall back to the Black T-Shirt.
+Unknown IDs fall back to the Black T-shirt.
 
 ---
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Black T-Shirt — Garderobe</title>
-  <meta name="description" content="Black T-Shirt — heavyweight organic cotton, relaxed fit. Shop the piece at Garderobe.">
+  <title>Black T-shirt — Garderobe</title>
+  <meta name="description" content="Black T-shirt — heavyweight organic cotton, relaxed fit. Shop the piece at Garderobe.">
   <meta name="theme-color" content="#131117">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -85,117 +85,144 @@
   </header>
 
   <main id="main" class="site-main">
-<div class="pdp-top">
+<div class="product-top">
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="index.html">Home</a>
       <span class="sep">/</span>
-      <a href="products.html">Products</a>
+      <a href="products.html?category=T-Shirts" id="pdp-category-crumb">T-Shirts</a>
       <span class="sep">/</span>
-      <span id="pdp-crumb" aria-current="page">Black T-Shirt</span>
+      <span id="pdp-crumb" aria-current="page">Black T-shirt</span>
     </nav>
   </div>
 </div>
 
-<section aria-label="Product details">
-  <div class="container pdp">
-    <div class="pdp-gallery">
-      <div class="pdp-gallery__frame">
-        <span class="badge pdp-badge" id="pdp-badge">Sale</span>
-        <img id="pdp-image" src="assets/img/product-tee.jpg" alt="Black T-Shirt — T-Shirts" width="1000" height="1400" fetchpriority="high">
-      </div>
-      <div class="pdp-thumbs" id="pdp-thumbs" aria-label="Product image views">
-        <button class="pdp-thumb is-active" type="button" data-position="50% 50%" aria-label="Studio view" aria-pressed="true">
-          <img src="assets/img/product-tee.jpg" alt="" style="object-position:50% 50%">
-        </button>
-        <button class="pdp-thumb" type="button" data-position="50% 26%" aria-label="Detail view" aria-pressed="false">
-          <img src="assets/img/product-tee.jpg" alt="" style="object-position:50% 26%">
-        </button>
-        <button class="pdp-thumb" type="button" data-position="50% 74%" aria-label="Texture view" aria-pressed="false">
-          <img src="assets/img/product-tee.jpg" alt="" style="object-position:50% 74%">
-        </button>
-      </div>
-      <p class="pdp-caption" id="pdp-caption">Black T-Shirt — Studio view</p>
+<div class="container product-layout">
+  <div class="product-gallery">
+    <div class="product-gallery__media">
+      <span class="badge" id="pdp-badge">Sale</span>
+      <img id="pdp-image" src="assets/img/product-tee.jpg" alt="Black T-shirt" width="1000" height="1400" fetchpriority="high">
+      <button class="product-zoom" id="pdp-zoom" type="button" aria-label="Open full-size image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+      </button>
     </div>
+  </div>
 
-    <div class="pdp-info">
-      <a class="pdp-category" id="pdp-category-link" href="products.html?category=T-Shirts">T-Shirts</a>
-      <h1 class="pdp-title" id="pdp-title">Black T-Shirt</h1>
-      <div class="pdp-price" id="pdp-price"><span>$50.00</span> <del>$60.00</del></div>
-      <div class="pdp-rating">
+  <div class="product-main">
+    <div class="product-summary">
+      <h1 class="product-title" id="pdp-title">Black T-shirt</h1>
+
+      <div class="product-rating">
         <span id="pdp-stars">
           <span class="stars" aria-label="Rated 5 out of 5">
             <span class="stars__base" aria-hidden="true">★★★★★</span>
             <span class="stars__fill" style="width:100%" aria-hidden="true">★★★★★</span>
           </span>
         </span>
-        <span id="pdp-rating-value">5.0 / 5 · 32 reviews</span>
-      </div>
-      <p class="pdp-short" id="pdp-short">Heavyweight organic cotton, washed soft. A relaxed black tee that earns its place.</p>
-
-      <p class="pdp-label">Size <span id="pdp-size-selected">XS</span></p>
-      <div class="size-list" id="pdp-sizes">
-        <button class="size-chip is-active" type="button" data-size="XS" aria-pressed="true">XS</button>
-        <button class="size-chip" type="button" data-size="S" aria-pressed="false">S</button>
-        <button class="size-chip" type="button" data-size="M" aria-pressed="false">M</button>
-        <button class="size-chip" type="button" data-size="L" aria-pressed="false">L</button>
-        <button class="size-chip" type="button" data-size="XL" aria-pressed="false">XL</button>
+        <span id="pdp-rating-count">(2 customer reviews)</span>
       </div>
 
-      <button class="btn btn--primary pdp-add" type="button" id="pdp-add" data-add data-id="tee" data-name="Black T-Shirt" data-price="50" data-image="assets/img/product-tee.jpg" data-category="T-Shirts">Add to cart</button>
+      <p class="product-price" id="pdp-price"><span>$50.00</span> <del>$60.00</del></p>
 
-      <ul class="pdp-benefits">
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h13v10H2zM15 11h4l3 3v3h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>
-          Free delivery on orders over $80
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0 1.5 4.7"/><path d="M21 4v7h-7"/></svg>
-          30-day returns on unworn pieces
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-          Secure payment &amp; protected checkout
-        </li>
-      </ul>
+      <div class="product-description" id="pdp-description">
+        <p>Cut from heavyweight organic cotton and garment-washed for an easy hand feel, this is the black tee that becomes the one you reach for. Relaxed through the body with a clean straight hem and a round graphic print at the chest.</p>
+        <p>Made in small runs from materials chosen for the way they wear — 100% organic cotton, 220 gsm, with a ribbed collar and a straight hem that keeps its shape.</p>
+        <p>Delivered in recycled packaging, with complimentary shipping over $80 and 30-day returns on unworn pieces.</p>
+      </div>
 
-      <div class="pdp-accordion">
-        <details open>
-          <summary>Description</summary>
-          <div class="pdp-accordion__body" id="pdp-description">Cut from heavyweight organic cotton and garment-washed for an easy hand feel, this is the black tee that becomes the one you reach for. Relaxed through the body with a clean straight hem and a round graphic print at the chest.</div>
-        </details>
-        <details>
-          <summary>Details &amp; Care</summary>
-          <div class="pdp-accordion__body">
-            <ul id="pdp-details-list">
-              <li>100% organic cotton, 220 gsm</li>
-              <li>Relaxed fit with a straight hem</li>
-              <li>Cold wash, line dry</li>
-              <li>Made in small runs</li>
-            </ul>
-          </div>
-        </details>
-        <details>
-          <summary>Delivery &amp; Returns</summary>
-          <div class="pdp-accordion__body">Orders ship within 1–2 working days. Delivery is complimentary over $80. Unworn pieces can be returned within 30 days — the studio will send a prepaid label.</div>
-        </details>
+      <div class="product-divider"></div>
+
+      <div class="product-actions">
+        <div class="qty-stepper" aria-label="Quantity">
+          <button type="button" id="qty-minus" aria-label="Decrease quantity">−</button>
+          <span id="qty-value" aria-live="polite">1</span>
+          <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="btn btn--primary product-add" type="button" id="pdp-add"
+          data-add data-id="tee" data-name="Black T-shirt" data-price="50"
+          data-image="assets/img/product-tee.jpg" data-category="T-Shirts">Add to cart</button>
+      </div>
+
+      <div class="product-divider product-divider--tight"></div>
+
+      <p class="product-category-line">Category: <a id="pdp-category-link" href="products.html?category=T-Shirts">T-Shirts</a></p>
+    </div>
+
+    <div class="product-details">
+      <div class="product-tabs" role="tablist" aria-label="Product information">
+        <button class="product-tab is-active" type="button" role="tab" id="tab-description"
+          data-tab="description" aria-selected="true" aria-controls="panel-description">Description</button>
+        <button class="product-tab" type="button" role="tab" id="tab-reviews"
+          data-tab="reviews" aria-selected="false" aria-controls="panel-reviews" tabindex="-1">Reviews (<span id="pdp-review-count">2</span>)</button>
+      </div>
+
+      <div class="product-tab-panel" id="panel-description" role="tabpanel" aria-labelledby="tab-description">
+        <div id="pdp-tab-description">
+          <p>A quiet staple built to last. Cut from organic cotton and washed for softness, with a relaxed body and a clean straight hem.</p>
+          <p>Wear it alone or under tailoring. The weight is substantial enough for winter layering and breathable enough for summer.</p>
+          <ul>
+            <li>100% organic cotton, 220 gsm</li>
+            <li>Relaxed fit with a straight hem</li>
+            <li>Cold wash, line dry</li>
+            <li>Made in small runs</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="product-tab-panel" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" hidden>
+        <h2 class="product-reviews__title" id="pdp-reviews-heading">2 reviews for Black T-shirt</h2>
+        <div id="pdp-reviews">
+          <article class="review-item">
+            <div class="review-item__head">
+              <span>Jane Blayck</span>
+              <span class="review-item__meta">March 12, 2026</span>
+            </div>
+            <span class="stars" aria-label="Rated 5 out of 5">
+              <span class="stars__base" aria-hidden="true">★★★★★</span>
+              <span class="stars__fill" style="width:100%" aria-hidden="true">★★★★★</span>
+            </span>
+            <p>The weight is perfect — heavy enough to feel considered, but it still falls softly. I've worn it twice a week since it arrived.</p>
+          </article>
+          <article class="review-item">
+            <div class="review-item__head">
+              <span>Noah Bennett</span>
+              <span class="review-item__meta">February 28, 2026</span>
+            </div>
+            <span class="stars" aria-label="Rated 5 out of 5">
+              <span class="stars__base" aria-hidden="true">★★★★★</span>
+              <span class="stars__fill" style="width:100%" aria-hidden="true">★★★★★</span>
+            </span>
+            <p>A clean, boxy fit and the print is subtle in person. The collar has held up well after several washes.</p>
+          </article>
+        </div>
       </div>
     </div>
   </div>
-</section>
 
-<section class="related" aria-labelledby="related-title">
-  <div class="container">
-    <header class="section-head reveal">
-      <div>
-        <p class="eyebrow">Complete the edit</p>
-        <h2 class="section-title" id="related-title">You May Also Like</h2>
-      </div>
-      <a class="btn btn--outline" href="products.html">View All</a>
-    </header>
-    <div class="product-grid related-grid" id="related-grid"></div>
-  </div>
-</section>
+  <aside class="product-sidebar">
+    <section class="rated-widget" aria-labelledby="rated-title">
+      <h2 class="rated-widget__title" id="rated-title">Top rated products</h2>
+      <div class="rated-list" id="pdp-top-rated"></div>
+    </section>
+
+    <a class="product-promo" href="about.html">
+      <span class="product-promo__ring" aria-hidden="true"></span>
+      <p class="eyebrow eyebrow--light">From the studio</p>
+      <h2 class="product-promo__title">New Cloth Technologies</h2>
+      <p class="product-promo__text">Natural fibres, honest construction and a quiet palette. Every collection begins with the fabric — then we cut, fit and refine until it feels like yours.</p>
+      <p class="product-promo__signature">Amelia Hart</p>
+      <p class="product-promo__role">Founder &amp; Creative Director</p>
+      <span class="product-promo__link">Read our story &rarr;</span>
+    </a>
+  </aside>
+</div>
+
+<div class="product-lightbox" id="pdp-lightbox" role="dialog" aria-modal="true" aria-label="Product image" aria-hidden="true">
+  <button class="product-lightbox__close" id="pdp-lightbox-close" type="button" aria-label="Close full-size image">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+  <img id="pdp-lightbox-image" src="assets/img/product-tee.jpg" alt="Black T-shirt">
+</div>
 
 </main>
 
