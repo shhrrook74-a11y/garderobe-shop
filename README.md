@@ -13,6 +13,33 @@ original demo was copied. The mood is matched with free-license Unsplash photogr
 
 ---
 
+## MaxP Theme Marketplace package
+
+The same storefront is packaged as a MaxP marketplace theme:
+
+- **`theme-community-garderobe.json`** — validated against the MaxP theme validator:
+  **100/100**, 14 pages, 40 sections, no errors or warnings.
+- **`theme-community-garderobe-1.0.0.zip`** — the JSON + a 1600×1000 preview image,
+  ready to upload from the theme developer dashboard.
+- **Preview:** [theme-preview.png](https://shhrrook74-a11y.github.io/garderobe-shop/assets/img/theme-preview.png)
+- **Theme ID:** `community-garderobe` — kept as a community release so it does not
+  collide with any internal `tpl-…` theme.
+
+The package uses the platform’s supported sections and variants:
+`hero-banner` (boutique-muse), `features-bar` (trust-strip), `featured-products` /
+`product-grid` (editorial-card), `featured-collections` (editorial-categories),
+`offer-bento` (editorial-columns), `newsletter` (editorial-strip), plus the standard
+shop, product, cart and checkout sections. It is LTR / English, uses the Garderobe
+palette and mono headings, and pulls its content images from this site so the JSON is
+self-contained.
+
+To publish it: open **Theme Developer → Add theme**, upload the JSON or ZIP, check the
+preview, submit for review, then publish/apply it from the marketplace. No code changes
+to the storefront are required.
+
+---
+
+
 ## Pages
 
 | File | Page |

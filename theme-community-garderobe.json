@@ -1,0 +1,672 @@
+{
+  "id": "community-garderobe",
+  "name": "Garderobe — أزياء إديتوريال",
+  "description": "قالب بوتيك أزياء إديتوريالي مستوحى من Garderobe: هيدر مونو، هيرو كبير بصورة إديتوريال، كروت كاتيجوري، جريد منتجات، بانل عروض، نيوزليتر، وصفحات متجر كاملة. لوحة أحمر/أسود/رمادي فاتح وخطوط IBM Plex Mono.",
+  "direction": "ltr",
+  "defaultLocale": "en",
+  "supportedLocales": [
+    "en"
+  ],
+  "tokens": {
+    "colors": {
+      "primary": "358 79% 56%",
+      "primaryForeground": "0 0% 100%",
+      "secondary": "210 4% 86%",
+      "secondaryForeground": "270 10% 8%",
+      "accent": "358 79% 56%",
+      "accentForeground": "0 0% 100%",
+      "background": "0 0% 100%",
+      "foreground": "270 10% 8%",
+      "muted": "0 0% 96%",
+      "mutedForeground": "207 8% 44%",
+      "border": "0 0% 91%",
+      "card": "0 0% 100%",
+      "cardForeground": "270 10% 8%",
+      "ring": "358 79% 56%"
+    },
+    "typography": {
+      "headingFont": "\"IBM Plex Mono\", ui-monospace, monospace",
+      "bodyFont": "\"IBM Plex Sans\", \"Segoe UI\", sans-serif",
+      "baseSize": "16px",
+      "direction": "ltr"
+    },
+    "shape": {
+      "borderRadius": "0px",
+      "buttonRadius": "0px"
+    },
+    "productCard": {
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "hoverShadow": "0 18px 40px -24px rgba(19, 17, 23, .18)",
+      "badgeRadius": "0px",
+      "buttonRadius": "0px",
+      "surfaceOpacity": "1"
+    },
+    "layout": {
+      "contentAlign": "center"
+    }
+  },
+  "seo": {
+    "titleTemplate": "%s | Garderobe",
+    "description": "A considered edit of elevated essentials. Soft knits, sharp tailoring and everyday accessories, made to be worn on repeat."
+  },
+  "preview": {
+    "colors": [
+      "358 79% 56%",
+      "210 4% 86%",
+      "270 10% 8%"
+    ],
+    "imageUrl": "https://shhrrook74-a11y.github.io/garderobe-shop/assets/img/theme-preview.png"
+  },
+  "header": {
+    "variant": "editorial-soft",
+    "brandName": "GARDEROBE",
+    "transparentOnHome": false,
+    "showSearch": true,
+    "showCart": true,
+    "announcementText": "Don't miss our holiday offer — up to 50% OFF!",
+    "announcementLinkText": "Shop the sale",
+    "announcementLinkTo": "/sale",
+    "navigation": [
+      {
+        "label": "Home",
+        "to": "/"
+      },
+      {
+        "label": "Shop",
+        "to": "/shop"
+      },
+      {
+        "label": "Collections",
+        "to": "/collections"
+      },
+      {
+        "label": "Sale",
+        "to": "/sale"
+      },
+      {
+        "label": "About",
+        "to": "/about"
+      },
+      {
+        "label": "Contact",
+        "to": "/contact"
+      }
+    ]
+  },
+  "footer": {
+    "variant": "editorial-soft",
+    "description": "A modern wardrobe built on considered design — natural fabrics, honest construction and pieces that stay with you. Designed in small runs, made to last.",
+    "copyrightText": "© 2026 Garderobe. All rights reserved.",
+    "socialLinks": {
+      "instagram": "https://instagram.com",
+      "facebook": "https://facebook.com",
+      "tiktok": "https://tiktok.com"
+    },
+    "navigation": [
+      {
+        "title": "Shop",
+        "links": [
+          {
+            "label": "New Arrivals",
+            "to": "/shop"
+          },
+          {
+            "label": "Collections",
+            "to": "/collections"
+          },
+          {
+            "label": "Final Sale",
+            "to": "/sale"
+          }
+        ]
+      },
+      {
+        "title": "Studio",
+        "links": [
+          {
+            "label": "About Us",
+            "to": "/about"
+          },
+          {
+            "label": "Contact",
+            "to": "/contact"
+          },
+          {
+            "label": "Shipping",
+            "to": "/shipping"
+          }
+        ]
+      },
+      {
+        "title": "Care",
+        "links": [
+          {
+            "label": "Returns",
+            "to": "/returns"
+          },
+          {
+            "label": "Privacy",
+            "to": "/privacy"
+          },
+          {
+            "label": "Terms",
+            "to": "/terms"
+          }
+        ]
+      }
+    ],
+    "legalLinks": [
+      {
+        "label": "Privacy Policy",
+        "to": "/privacy"
+      },
+      {
+        "label": "Terms & Conditions",
+        "to": "/terms"
+      }
+    ]
+  },
+  "pages": {
+    "home": {
+      "pageGoal": "discovery",
+      "layoutHint": "stack",
+      "sections": [
+        {
+          "type": "hero-banner",
+          "variant": "boutique-muse",
+          "settings": {
+            "eyebrow": "New Season — SS26",
+            "title": "Brand New Collection",
+            "subtitle": "A considered edit of elevated essentials. Soft knits, sharp tailoring and everyday accessories — made to be worn on repeat.",
+            "ctaText": "Explore Shop",
+            "ctaLink": "/shop",
+            "secondaryCtaText": "View Lookbook",
+            "secondaryCtaLink": "/collections",
+            "backgroundImage": "https://shhrrook74-a11y.github.io/garderobe-shop/assets/img/hero-collection.jpg",
+            "panelImage": "https://shhrrook74-a11y.github.io/garderobe-shop/assets/img/category-sweaters.jpg",
+            "highlights": [
+              {
+                "label": "Top Brands",
+                "value": "Curated"
+              },
+              {
+                "label": "High Quality",
+                "value": "Small runs"
+              },
+              {
+                "label": "Free Delivery",
+                "value": "Over $80"
+              }
+            ]
+          }
+        },
+        {
+          "type": "features-bar",
+          "variant": "trust-strip",
+          "settings": {
+            "items": [
+              {
+                "icon": "shield",
+                "title": "Secure Payment",
+                "description": "100% secure payment"
+              },
+              {
+                "icon": "star",
+                "title": "30 Days Return",
+                "description": "If goods have problems"
+              },
+              {
+                "icon": "grid",
+                "title": "24/7 Support",
+                "description": "Dedicated support"
+              },
+              {
+                "icon": "truck",
+                "title": "Free Delivery",
+                "description": "For all orders over $80"
+              }
+            ]
+          }
+        },
+        {
+          "type": "featured-products",
+          "variant": "editorial-card",
+          "settings": {
+            "title": "New Arrivals",
+            "subtitle": "Check out the latest pieces from the collection.",
+            "limit": 8
+          }
+        },
+        {
+          "type": "featured-collections",
+          "variant": "editorial-categories",
+          "settings": {
+            "title": "Shop by Category",
+            "subtitle": "The pieces that build the wardrobe, edited into three paths.",
+            "limit": 3,
+            "collections": [
+              {
+                "title": "Jackets",
+                "subtitle": "461 articles",
+                "image": "https://shhrrook74-a11y.github.io/garderobe-shop/assets/img/category-jackets.jpg",
+                "link": "/shop"
+              },
+              {
+                "title": "Sweaters",
+                "subtitle": "289 articles",
+                "image": "https://shhrrook74-a11y.github.io/garderobe-shop/assets/img/category-sweaters.jpg",
+                "link": "/shop"
+              },
+              {
+                "title": "Accessories",
+                "subtitle": "345 articles",
+                "image": "https://shhrrook74-a11y.github.io/garderobe-shop/assets/img/category-accessories.jpg",
+                "link": "/shop"
+              }
+            ]
+          }
+        },
+        {
+          "type": "product-grid",
+          "variant": "editorial-card",
+          "settings": {
+            "title": "Popular Products",
+            "subtitle": "The pieces our customers come back to, season after season.",
+            "limit": 8,
+            "enableImageRollover": true
+          }
+        },
+        {
+          "type": "reviews",
+          "variant": "editorial",
+          "settings": {
+            "mediaTitle": "Styled by you",
+            "listTitle": "Loved by our customers",
+            "galleryStyle": "carousel",
+            "cardStyle": "editorial",
+            "reviewLimit": 6
+          }
+        },
+        {
+          "type": "offer-bento",
+          "variant": "editorial-columns",
+          "settings": {
+            "badge": "Final Sale",
+            "title": "Last call — final markdowns",
+            "subtitle": "Quiet favourites and one-off pieces at their last price. Complimentary delivery over $80, 30 days to decide.",
+            "cards": [
+              {
+                "label": "Limited time",
+                "title": "Final Sale",
+                "subtitle": "Up to 50% off the last pieces — once they're gone, they're gone.",
+                "ctaText": "All Deals",
+                "link": "/sale",
+                "tone": "primary",
+                "stat": "-50%"
+              },
+              {
+                "label": "Delivery",
+                "title": "Complimentary over $80",
+                "subtitle": "Delivered in recycled packaging, with tracking from the studio to your door.",
+                "ctaText": "Delivery details",
+                "link": "/shipping",
+                "tone": "accent",
+                "stat": "$80+"
+              },
+              {
+                "label": "Returns",
+                "title": "30 days to decide",
+                "subtitle": "Unworn pieces can be returned within 30 days — a prepaid label is included.",
+                "ctaText": "Returns",
+                "link": "/returns",
+                "tone": "slate",
+                "stat": "30d"
+              }
+            ]
+          }
+        },
+        {
+          "type": "newsletter",
+          "variant": "editorial-strip",
+          "settings": {
+            "title": "Newsletter Updates",
+            "subtitle": "Subscribe to receive emails on new product arrivals & special offers.",
+            "buttonText": "Subscribe",
+            "placeholder": "Email address"
+          }
+        }
+      ]
+    },
+    "shop": {
+      "pageGoal": "discovery",
+      "layoutHint": "sidebar-left",
+      "sections": [
+        {
+          "type": "shop-hero",
+          "settings": {
+            "title": "Products",
+            "subtitle": "The full Garderobe edit — considered pieces, made in small runs."
+          }
+        },
+        {
+          "type": "shop-command-bar",
+          "variant": "boutique-discovery"
+        },
+        {
+          "type": "filters-sidebar"
+        },
+        {
+          "type": "product-grid",
+          "variant": "editorial-card",
+          "settings": {
+            "title": "All Pieces",
+            "limit": 24,
+            "enableQuickBuy": true,
+            "enableSwatchFilters": true,
+            "enableImageRollover": true,
+            "enableInfiniteScroll": false,
+            "emptyStateTitle": "No pieces match these filters",
+            "emptyStateDescription": "Try another category or clear the filters to browse the full collection.",
+            "clearButtonText": "View all products"
+          }
+        }
+      ]
+    },
+    "pdp": {
+      "pageGoal": "conversion",
+      "layoutHint": "product-detail",
+      "sections": [
+        {
+          "type": "product-gallery",
+          "variant": "atelier-editorial-stage"
+        },
+        {
+          "type": "product-info",
+          "variant": "atelier-buybox"
+        },
+        {
+          "type": "pdp-checkout"
+        },
+        {
+          "type": "trusted-badges",
+          "variant": "editorial"
+        },
+        {
+          "type": "reviews",
+          "variant": "editorial"
+        },
+        {
+          "type": "bought-together",
+          "variant": "editorial"
+        },
+        {
+          "type": "related-products",
+          "variant": "editorial"
+        }
+      ]
+    },
+    "cart": {
+      "pageGoal": "conversion",
+      "layoutHint": "sidebar-right",
+      "sections": [
+        {
+          "type": "cart-items",
+          "variant": "wardrobe-cart",
+          "settings": {
+            "title": "Your Bag",
+            "subtitle": "Review the pieces and their sizes before checkout.",
+            "showUpsell": false
+          }
+        },
+        {
+          "type": "order-summary",
+          "variant": "boutique-summary",
+          "settings": {
+            "title": "Order Summary",
+            "headerBadge": "Secure checkout",
+            "checkoutButtonText": "Proceed to Checkout",
+            "assuranceTitle": "Included with your order",
+            "assuranceItems": [
+              "Recycled packaging that keeps the piece protected",
+              "A size or fit review before dispatch when needed",
+              "Clear tracking from the studio to your door"
+            ]
+          }
+        }
+      ]
+    },
+    "checkout": {
+      "pageGoal": "conversion",
+      "layoutHint": "sidebar-right",
+      "sections": [
+        {
+          "type": "cart-items",
+          "variant": "compact",
+          "settings": {
+            "title": "Order Review",
+            "showUpsell": false
+          }
+        },
+        {
+          "type": "checkout-form",
+          "variant": "fitting-room-checkout",
+          "settings": {
+            "contactTitle": "Contact details",
+            "contactDescription": "Keep the form short so checkout stays quick.",
+            "shippingTitle": "Shipping address",
+            "shippingDescription": "Add the full address before confirming.",
+            "notesTitle": "Order note",
+            "notesDescription": "Optional fit, colour or delivery notes.",
+            "notesOptionalLabel": "Optional",
+            "fullNameLabel": "Full name",
+            "emailLabel": "Email",
+            "phoneLabel": "Phone",
+            "addressLabel": "Address",
+            "cityLabel": "City",
+            "governorateLabel": "Governorate",
+            "notesPlaceholder": "Any size or delivery note?"
+          }
+        },
+        {
+          "type": "order-summary",
+          "variant": "boutique-summary",
+          "settings": {
+            "title": "Payment Summary",
+            "hideCheckoutButton": true,
+            "showCouponField": false,
+            "assuranceTitle": "Included with your order",
+            "assuranceItems": [
+              "Shipping calculated after the governorate",
+              "A final review before dispatch",
+              "Easy studio support after the order"
+            ]
+          }
+        }
+      ]
+    },
+    "thank-you": {
+      "sections": [
+        {
+          "type": "order-confirmation",
+          "variant": "boutique-aftercare"
+        }
+      ]
+    },
+    "sale": {
+      "pageGoal": "discovery",
+      "sections": [
+        {
+          "type": "hero-banner",
+          "variant": "centered",
+          "settings": {
+            "eyebrow": "Final Sale",
+            "title": "Up to 50% Off",
+            "subtitle": "The last of the season, at their final price. Quiet favourites and one-off pieces while they last.",
+            "ctaText": "Shop the Sale",
+            "ctaLink": "/shop",
+            "backgroundImage": "https://shhrrook74-a11y.github.io/garderobe-shop/assets/img/journal-leather.jpg"
+          }
+        },
+        {
+          "type": "product-grid",
+          "variant": "editorial-card",
+          "settings": {
+            "title": "Final Sale Pieces",
+            "limit": 12
+          }
+        },
+        {
+          "type": "countdown-banner",
+          "variant": "inline",
+          "settings": {
+            "title": "The last markdowns won't last."
+          }
+        }
+      ]
+    },
+    "collections": {
+      "pageGoal": "discovery",
+      "sections": [
+        {
+          "type": "hero-banner",
+          "variant": "centered",
+          "settings": {
+            "eyebrow": "The Edit",
+            "title": "Collections",
+            "subtitle": "Three paths through the wardrobe: jackets, knitwear and the accessories that finish the look.",
+            "backgroundImage": "https://shhrrook74-a11y.github.io/garderobe-shop/assets/img/category-jackets.jpg"
+          }
+        },
+        {
+          "type": "collection-tab",
+          "variant": "pills"
+        },
+        {
+          "type": "product-grid",
+          "variant": "editorial-card",
+          "settings": {
+            "title": "The Collections",
+            "limit": 24
+          }
+        }
+      ]
+    },
+    "about": {
+      "sections": [
+        {
+          "type": "hero-banner",
+          "variant": "centered",
+          "settings": {
+            "eyebrow": "Our Story",
+            "title": "The Garderobe Collection",
+            "subtitle": "A modern wardrobe built on considered design — natural fabrics, honest construction and pieces that stay with you.",
+            "backgroundImage": "https://shhrrook74-a11y.github.io/garderobe-shop/assets/img/journal-knitwear.jpg"
+          }
+        },
+        {
+          "type": "info-content",
+          "variant": "standard",
+          "settings": {
+            "title": "New Cloth Technologies"
+          }
+        },
+        {
+          "type": "featured-collections",
+          "variant": "editorial-categories",
+          "settings": {
+            "title": "The Studio",
+            "subtitle": "Designed in small runs, made to last, and meant to be lived in.",
+            "limit": 3,
+            "collections": [
+              {
+                "title": "Jackets",
+                "subtitle": "461 articles",
+                "image": "https://shhrrook74-a11y.github.io/garderobe-shop/assets/img/category-jackets.jpg",
+                "link": "/shop"
+              },
+              {
+                "title": "Sweaters",
+                "subtitle": "289 articles",
+                "image": "https://shhrrook74-a11y.github.io/garderobe-shop/assets/img/category-sweaters.jpg",
+                "link": "/shop"
+              },
+              {
+                "title": "Accessories",
+                "subtitle": "345 articles",
+                "image": "https://shhrrook74-a11y.github.io/garderobe-shop/assets/img/category-accessories.jpg",
+                "link": "/shop"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "contact": {
+      "sections": [
+        {
+          "type": "hero-banner",
+          "variant": "centered",
+          "settings": {
+            "eyebrow": "Get in touch",
+            "title": "Contact Us",
+            "subtitle": "Questions about a piece, a fitting or an order? The studio will come back within one working day.",
+            "backgroundImage": "https://shhrrook74-a11y.github.io/garderobe-shop/assets/img/category-accessories.jpg"
+          }
+        },
+        {
+          "type": "contact-form",
+          "variant": "standard",
+          "settings": {
+            "title": "Contact with us",
+            "subtitle": "Send a note to the studio and we'll be in touch within one working day."
+          }
+        }
+      ]
+    },
+    "shipping": {
+      "sections": [
+        {
+          "type": "info-content",
+          "variant": "standard",
+          "settings": {
+            "title": "Shipping & Delivery"
+          }
+        }
+      ]
+    },
+    "returns": {
+      "sections": [
+        {
+          "type": "info-content",
+          "variant": "standard",
+          "settings": {
+            "title": "Returns & Exchanges"
+          }
+        }
+      ]
+    },
+    "privacy": {
+      "sections": [
+        {
+          "type": "info-content",
+          "variant": "standard",
+          "settings": {
+            "title": "Privacy Policy"
+          }
+        }
+      ]
+    },
+    "terms": {
+      "sections": [
+        {
+          "type": "info-content",
+          "variant": "standard",
+          "settings": {
+            "title": "Terms & Conditions"
+          }
+        }
+      ]
+    }
+  }
+}
